@@ -34,6 +34,8 @@ type PreparedModel = {
   points: THREE.Vector3[] | null;
   /** 0 → 1: entrada pela lateral quando o modelo termina de carregar. */
   entry: number;
+  /** 0 → 1: avanço da rotação parcial própria (`choreography.turnDeg`). */
+  turn: number;
 };
 
 const HOLD_MS = 2400;
@@ -124,6 +126,7 @@ async function loadPreparedModel(
     rxz: Math.hypot(size.x / 2, size.z / 2),
     points,
     entry: 0,
+    turn: 0,
   };
 }
 
@@ -239,7 +242,11 @@ export default function EquipmentChoreographyCanvas({
       const fovRad = THREE.MathUtils.degToRad(model.config.camera.fov);
       const choreo = model.config.choreography;
       if (choreo && model.points) {
-        const fit = computeYawFraming(model.points, model.boxSize.y, aspect, model.config.camera.fov, choreo);
+        // O enquadramento cobre toda a faixa de giro: oscilação + rotação parcial.
+        const fit = computeYawFraming(model.points, model.boxSize.y, aspect, model.config.camera.fov, {
+          ...choreo,
+          swayDeg: choreo.swayDeg + (choreo.turnDeg ?? 0) / 2,
+        });
         // Afastamento extra do palco (hero), mantendo a direção da câmera.
         const distance = fit.distance * paddingMultiplier;
         const position = fit.target.clone().addScaledVector(fit.direction, distance);
@@ -438,7 +445,15 @@ export default function EquipmentChoreographyCanvas({
         const swayRad = choreo ? THREE.MathUtils.degToRad(choreo.swayDeg) : SWAY_RAD;
         const baseYaw = choreo ? THREE.MathUtils.degToRad(choreo.yawDeg) : BASE_YAW;
         const sway = Math.sin(swayClock / 2400) * swayRad * centerWeight;
-        const yaw = baseYaw + sway;
+        // Rotação parcial própria: avança enquanto o modelo está no centro e só
+        // volta ao início depois que ele já saiu do quadro (sem salto visível).
+        let turn = 0;
+        if (choreo?.turnDeg) {
+          if (abs < 0.5) m.turn = Math.min(1, m.turn + dt / (HOLD_MS + MOVE_MS));
+          else if (abs >= 1.5) m.turn = 0;
+          turn = THREE.MathUtils.degToRad(choreo.turnDeg) * (easeInOutCubic(m.turn) - 0.5);
+        }
+        const yaw = baseYaw + sway + turn;
 
         // Meia-largura REAL do modelo projetada no eixo lateral (caixa girada
         // pelo yaw atual), não o raio da pegada: o raio superestima máquinas

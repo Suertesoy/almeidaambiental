@@ -174,14 +174,14 @@ export const PRODUCTS: Product[] = [
     name: "Contêineres Almeida",
     manufacturer: "Produção própria",
     headline: "Estrutura desenvolvida para trabalhar junto com a operação.",
-    copy: "Os contêineres produzidos pela Almeida complementam sistemas de coleta e compactação com uma estrutura pensada para resistência, movimentação e descarga de materiais.",
+    copy: "Contêineres fabricados sob medida para atender diferentes necessidades de armazenamento e movimentação de resíduos. As dimensões e configurações são definidas conforme o material, o espaço disponível e as exigências de cada operação. O modelo 3D apresentado representa uma das soluções produzidas pela Almeida.",
     idealFor: ["Coleta roll-on/roll-off", "Operações de grande volume"],
     benefits: ["Produção própria do Grupo Almeida", "Geometria pensada para descarregamento", "Acabamento industrial resistente"],
     image: img(
       "almeida-equipamentos",
       "produto-conteineres",
-      "/almeida-equipamentos/produtos/conteineres-almeida.webp",
-      "Contêiner industrial roll-on/roll-off isolado em fundo neutro, visualização ilustrativa de produto"
+      "/models/equipamentos/conteineres-almeida/poster.webp",
+      "Contêiner Almeida número 111, um exemplo de configuração produzida sob medida"
     ),
   },
 ];
@@ -319,14 +319,14 @@ export const PRODUCTS_EN: Product[] = [
     name: "Almeida Containers",
     manufacturer: "In-house production",
     headline: "Built for day-to-day operations.",
-    copy: "Almeida's in-house containers complement collection and compaction systems, built for durability, easy handling and efficient unloading.",
+    copy: "Containers custom-built to meet different waste storage and handling needs. Dimensions and configurations are defined according to the material, the available space and the requirements of each operation. The 3D model shown represents one of the solutions manufactured by Almeida.",
     idealFor: ["Roll-on/roll-off collection", "Large-volume operations"],
     benefits: ["In-house production by Grupo Almeida", "Geometry designed for unloading", "Durable industrial finish"],
     image: img(
       "almeida-equipamentos",
       "produto-conteineres",
-      "/almeida-equipamentos/produtos/conteineres-almeida.webp",
-      "Industrial roll-on/roll-off container isolated on a neutral background, illustrative product visualization"
+      "/models/equipamentos/conteineres-almeida/poster.webp",
+      "Almeida container number 111, one example of a custom-built configuration"
     ),
   },
 ];

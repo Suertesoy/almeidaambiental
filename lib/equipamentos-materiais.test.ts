@@ -110,3 +110,31 @@ test("modalidades: somente Compra e Consignação nos oito equipamentos", () => 
     assert.doesNotMatch(read(file), /"Locação"|"Rental"|locação ou|rental or/);
   }
 });
+
+test("oito modelos 3D na coreografia; o contêiner usa os próprios arquivos e é sob medida", async () => {
+  const { CHOREOGRAPHY_SEQUENCE, getChoreographyConfigs } = await import("./equipamentos-3d.ts");
+  assert.deepEqual(CHOREOGRAPHY_SEQUENCE, [
+    "compactador-fuso",
+    "apv-90",
+    "apv-100",
+    "k70",
+    "compactador-hidraulico",
+    "prensas-horizontais",
+    "crocodile",
+    "conteineres-almeida",
+  ]);
+  const configs = getChoreographyConfigs();
+  assert.equal(configs.length, 8);
+  assert.equal(new Set(configs.map((c) => c.glbUrl)).size, 8);
+  for (const c of configs) {
+    for (const url of [c.glbUrl, c.posterUrl, c.contactShadowUrl]) assert.ok(read(`public${url}`).length > 0, url);
+  }
+  const conteiner = configs[7];
+  assert.equal(conteiner.glbUrl, "/models/equipamentos/conteineres-almeida/modelo.glb");
+
+  assert.match(product("conteineres-almeida").copy, /sob medida.*uma das soluções/);
+  assert.match(product("conteineres-almeida", PRODUCTS_EN).copy, /custom-built.*one of the solutions/);
+  for (const list of [PRODUCTS, PRODUCTS_EN]) {
+    assert.doesNotMatch(JSON.stringify([product("conteineres-almeida", list), conteiner]), /fuso|screw/i);
+  }
+});

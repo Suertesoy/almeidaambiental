@@ -40,6 +40,11 @@ export type EquipmentChoreographyConfig = {
   /** Orientação do modelo no palco e amplitude da oscilação (graus). */
   yawDeg: number;
   swayDeg: number;
+  /**
+   * Rotação parcial própria ao longo da passagem pelo destaque (graus, de
+   * yaw − turnDeg/2 a yaw + turnDeg/2). Ausente = só a oscilação comum.
+   */
+  turnDeg?: number;
   /** Pivô no piso, em metros nativos, relativo ao centro do bounding box. */
   pivot: { x: number; z: number };
   targetYOffsetRatio: number;
@@ -62,7 +67,8 @@ export type Equipment3DConfig = {
     | "compactador-fuso"
     | "compactador-hidraulico"
     | "prensa-horizontal"
-    | "heger-crocodile";
+    | "heger-crocodile"
+    | "conteineres-almeida";
   glbUrl: string;
   posterUrl: string;
   contactShadowUrl: string;
@@ -366,6 +372,57 @@ export const EQUIPMENT_3D_MODELS: Record<string, Equipment3DConfig> = {
       en: "Heger Crocodile in three-quarter perspective, with hopper, side electrical cabinet, horizontal channel and red mechanical assembly",
     },
   },
+  // Unidade de frota 111: um exemplo de configuração (a produção é sob encomenda).
+  // Versão sem a marca pintada. Medidas estimadas: não divulgar.
+  "conteineres-almeida": {
+    productId: "conteineres-almeida",
+    assetSlug: "conteineres-almeida",
+    glbUrl: "/models/equipamentos/conteineres-almeida/modelo.glb",
+    posterUrl: "/models/equipamentos/conteineres-almeida/poster.webp",
+    contactShadowUrl: "/models/equipamentos/conteineres-almeida/sombra-contato.png",
+    contactShadowSize: { width: 8.6, depth: 4.4 },
+    environmentIntensity: 1.75,
+    displayName: {
+      pt: "Contêineres Almeida",
+      en: "Almeida Containers",
+    },
+    // +Z = lateral longa; +X = extremidade traseira.
+    camera: {
+      azimuthDeg: 36,
+      elevationDeg: 14,
+      fov: 24,
+      padding: 1.3,
+      targetYOffsetRatio: 0,
+      fitToGeometry: true,
+      elevationRangeDeg: { below: 8, above: 14 },
+      // Palco estreito: mais de traseira, para o comprimento não achatar o modelo.
+      mobile: { azimuthDeg: 46, fill: 0.94 },
+    },
+    // Quase 7 m de comprimento: a 0,56 fica na altura dos vizinhos. A passagem
+    // começa mais pela traseira e abre a lateral.
+    choreography: {
+      scale: 0.56,
+      azimuthDeg: 38,
+      elevationDeg: 14,
+      yawDeg: -4,
+      swayDeg: 4,
+      turnDeg: 24,
+      pivot: { x: 0, z: 0 },
+      targetYOffsetRatio: 0,
+      fillWidth: 0.86,
+      fillHeight: 0.86,
+      sideVisibleFrac: 0.36,
+      sideDepth: 2.2,
+    },
+    label: {
+      pt: "Modelo 3D interativo de um contêiner Almeida, unidade 111",
+      en: "Interactive 3D model of an Almeida container, unit 111",
+    },
+    posterAlt: {
+      pt: "Contêiner Almeida número 111 em perspectiva de três quartos, com lateral longa reforçada e extremidade traseira",
+      en: "Almeida container number 111 in three-quarter perspective, with reinforced long side and rear end",
+    },
+  },
 };
 
 export function getEquipment3DConfig(productId: string): Equipment3DConfig | null {
@@ -384,6 +441,7 @@ export const CHOREOGRAPHY_SEQUENCE: string[] = [
   "compactador-hidraulico",
   "prensas-horizontais",
   "crocodile",
+  "conteineres-almeida",
 ];
 
 export function getChoreographyConfigs(): Equipment3DConfig[] {
