@@ -145,7 +145,8 @@
   color: rgba(244, 242, 235, 0.78);
 }
 
-.conn {
+.conn,
+.branchDrop {
   display: none;
 }
 
@@ -163,8 +164,8 @@
 .branchLegIn,
 .branchLegOut {
   position: absolute;
-  left: -30px;
-  width: 30px;
+  left: -31px; /* sobre a trilha principal (left: 7px) */
+  width: 31px;
   height: 18px;
   pointer-events: none;
 }
@@ -246,13 +247,14 @@
       minmax(0, 1fr)
       clamp(22px, 2.6vw, 44px)
       minmax(0, 1fr)
-      clamp(34px, 3.8vw, 64px)
+      clamp(60px, 6vw, 104px)
       minmax(0, 1fr)
       clamp(22px, 2.6vw, 44px)
       minmax(0, 1fr);
     grid-template-rows: auto auto;
     align-items: stretch;
-    row-gap: 28px;
+    --branch-gap: 28px;
+    row-gap: var(--branch-gap);
     column-gap: 0;
     padding-left: 0;
   }
@@ -301,53 +303,66 @@
     transform: translateY(-50%) rotate(45deg);
   }
 
-  /* Ramificação tracejada 02.1 posicionada abaixo do trecho entre 02 e 03 */
+  /* Ramificação 02.1 centrada sob o conector 02→03 (a grade é simétrica). */
   .optionalBranch {
-    grid-column: 3 / 6;
+    grid-column: 1 / -1;
     grid-row: 2;
     margin-left: 0;
     justify-self: center;
     width: min(100%, 460px);
-    padding-top: 2px;
   }
 
-  /* Hastes tracejadas subindo para o fluxo entre 02 Triagem e 03 Enfardamento */
+  /* No desktop as hastes partem do conector central, não do bloco opcional. */
   .branchLegIn,
   .branchLegOut {
-    top: -30px;
-    bottom: auto;
-    width: 1px;
-    height: 30px;
-    border: 0;
-    border-radius: 0;
+    display: none;
+  }
+
+  /* Duas hastes dentro do vão entre 02 e 03: do meio da linha principal
+     (50% da altura da linha 1) até a borda do tratamento opcional. */
+  .branchDrop {
+    display: block;
+    position: relative;
+    grid-column: 4;
+    grid-row: 1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease 0.16s;
+  }
+
+  .dropIn,
+  .dropOut {
+    position: absolute;
+    top: 50%;
+    bottom: calc(-1 * var(--branch-gap));
     border-left: 1.5px dashed var(--gold-dashed);
   }
 
-  .branchLegIn {
-    left: 24%;
-  }
+  .dropIn { left: 24%; }
+  .dropOut { right: 24%; }
 
-  .branchLegOut {
-    left: auto;
-    right: 24%;
-  }
-
-  .branchLegOut::after {
+  /* Ponta de seta: o material tratado volta à linha antes do Enfardamento. */
+  .dropOut::after {
     content: "";
     position: absolute;
-    top: 0;
-    left: -4.2px;
-    width: 7px;
-    height: 7px;
+    top: 3px;
+    left: -4.5px;
+    width: 6px;
+    height: 6px;
     border-top: 1.5px solid var(--color-gold-aged, #b68a38);
     border-left: 1.5px solid var(--color-gold-aged, #b68a38);
     transform: rotate(45deg);
+  }
+
+  .revealed .branchDrop {
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .stageCard,
-  .optionalBranch {
+  .optionalBranch,
+  .branchDrop {
     opacity: 1;
     transform: none;
     transition: none;

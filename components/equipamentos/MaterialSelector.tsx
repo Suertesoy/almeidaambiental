@@ -5,11 +5,8 @@ import cards from "../shared/MaterialCards.module.css";
 import shared from "../shared/company-page.module.css";
 import styles from "./material-selector.module.css";
 import { MATERIAL_ICONS } from "../icons";
-import { CORE_MATERIALS, translateMaterial, type CoreMaterial } from "../../lib/materials";
-import { matchProducts } from "../../lib/equipamentos-materiais";
+import { SELECTOR_MATERIALS, matchProducts, selectorLabel, type SelectorMaterial } from "../../lib/equipamentos-materiais";
 import { PRODUCTS, PRODUCTS_EN } from "../../lib/equipamentos-data";
-import { CONTACT_ANCHORS } from "../../lib/contact-data";
-import { localizeHref } from "../../lib/i18n/routes";
 import type { Locale } from "../../lib/i18n/locale";
 
 const COPY = {
@@ -24,15 +21,10 @@ const COPY = {
     allInOne: "Um mesmo equipamento atende todos os materiais selecionados.",
     several: "Os materiais selecionados correspondem a equipamentos diferentes.",
     attends: "Materiais atendidos",
-    basis: (evidence: string) => `Consta entre as aplicações documentadas: ${evidence}.`,
+    cansNote: "Para alumínio, a indicação vale somente para latas.",
     viewInCatalog: "Ver no catálogo",
-    unmatchedTitle: "Sem correspondência confirmada",
-    unmatchedBody:
-      "Não há equipamento com compatibilidade documentada para estes materiais. Consulte a equipe técnica para avaliar a sua operação.",
-    talk: "Falar com a equipe técnica",
     disclaimer:
-      "Indicação preliminar com base nas aplicações documentadas de cada equipamento. A escolha final depende do material, do volume e do espaço da sua operação.",
-    noneFound: "Nenhum equipamento com compatibilidade documentada para a seleção.",
+      "Indicação preliminar conforme as aplicações comercializadas de cada tecnologia. A escolha final depende do material, do volume e do espaço da sua operação.",
   },
   en: {
     headline: "Find the equipment for your operation",
@@ -45,42 +37,37 @@ const COPY = {
     allInOne: "A single piece of equipment handles all the selected materials.",
     several: "The selected materials match different pieces of equipment.",
     attends: "Materials handled",
-    basis: (evidence: string) => `Listed among the documented applications: ${evidence}.`,
+    cansNote: "For aluminum, this recommendation applies to cans only.",
     viewInCatalog: "View in catalog",
-    unmatchedTitle: "No confirmed match",
-    unmatchedBody:
-      "No equipment has documented compatibility with these materials. Talk to the technical team to assess your operation.",
-    talk: "Talk to the technical team",
     disclaimer:
-      "Preliminary guidance based on each equipment's documented applications. The final choice depends on your material, volume and available space.",
-    noneFound: "No equipment with documented compatibility for this selection.",
+      "Preliminary guidance based on the applications each technology is offered for. The final choice depends on your material, volume and available space.",
   },
 } as const;
 
 /**
  * Seletor de materiais → equipamentos potencialmente compatíveis.
  *
- * A grade reutiliza as classes de MaterialCards (mesma grade de 12 materiais,
- * mesmos ícones e proporções do Material Atlas da Almeida Ambiental); a única
- * coisa acrescentada é o estado interativo (material-selector.module.css).
- * Regras de correspondência: lib/equipamentos-materiais.ts (só relações com
- * suporte explícito nas aplicações documentadas).
+ * A grade reutiliza as classes de MaterialCards (mesmos ícones e proporções
+ * do Material Atlas da Almeida Ambiental); o seletor acrescenta o estado
+ * interativo e a própria contagem de colunas (material-selector.module.css).
+ * Materiais e correspondências: lib/equipamentos-materiais.ts (matriz
+ * comercial da cliente, separada da lista institucional).
  */
 export default function MaterialSelector({ locale }: { locale: Locale }) {
   const t = COPY[locale];
   const products = locale === "en" ? PRODUCTS_EN : PRODUCTS;
-  const [selected, setSelected] = useState<CoreMaterial[]>([]);
-  const [shown, setShown] = useState<CoreMaterial[] | null>(null);
+  const [selected, setSelected] = useState<SelectorMaterial[]>([]);
+  const [shown, setShown] = useState<SelectorMaterial[] | null>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  const toggle = (material: CoreMaterial) => {
+  const toggle = (material: SelectorMaterial) => {
     setSelected((prev) => (prev.includes(material) ? prev.filter((m) => m !== material) : [...prev, material]));
   };
 
   const find = () => {
-    // Preserva a ordem canônica dos 12 materiais, independente da ordem de clique.
-    setShown(CORE_MATERIALS.filter((m) => selected.includes(m)));
+    // Preserva a ordem canônica dos materiais, independente da ordem de clique.
+    setShown(SELECTOR_MATERIALS.filter((m) => selected.includes(m)));
     requestAnimationFrame(() => {
       resultsRef.current?.focus({ preventScroll: true });
       resultsRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
@@ -93,7 +80,7 @@ export default function MaterialSelector({ locale }: { locale: Locale }) {
     headingRef.current?.focus();
   };
 
-  const result = shown ? matchProducts(shown, locale) : null;
+  const result = shown ? matchProducts(shown) : null;
   const nameOf = (id: string) => products.find((p) => p.id === id);
 
   return (
@@ -106,7 +93,7 @@ export default function MaterialSelector({ locale }: { locale: Locale }) {
       </p>
 
       <ul className={`${cards.grid} ${cards.ambiental} ${styles.grid}`} role="group" aria-labelledby="material-selector-guide">
-        {CORE_MATERIALS.map((material) => {
+        {SELECTOR_MATERIALS.map((material) => {
           const Icon = MATERIAL_ICONS[material];
           const isOn = selected.includes(material);
           return (
@@ -118,7 +105,7 @@ export default function MaterialSelector({ locale }: { locale: Locale }) {
                 onClick={() => toggle(material)}
               >
                 {Icon && <Icon className={cards.icon} />}
-                <span className={cards.name}>{translateMaterial(material, locale)}</span>
+                <span className={cards.name}>{selectorLabel(material, locale)}</span>
                 <span className={styles.check} aria-hidden="true" />
               </button>
             </li>
@@ -158,11 +145,7 @@ export default function MaterialSelector({ locale }: { locale: Locale }) {
             <h4 id="material-results-title" className={styles.resultsTitle}>
               {t.resultsTitle}
             </h4>
-            {result.products.length > 0 && (
-              <p className={styles.resultsLead}>{result.singleProductCoversAll ? t.allInOne : result.products.length > 1 ? t.several : ""}</p>
-            )}
-
-            {result.products.length === 0 && <p className={styles.resultsLead}>{t.noneFound}</p>}
+            <p className={styles.resultsLead}>{result.singleProductCoversAll ? t.allInOne : t.several}</p>
 
             <ul className={styles.resultList}>
               {result.products.map((entry) => {
@@ -176,19 +159,17 @@ export default function MaterialSelector({ locale }: { locale: Locale }) {
                     </div>
                     <p className={styles.resultLabel}>{t.attends}</p>
                     <ul className={styles.chips}>
-                      {entry.materials.map(({ material }) => {
+                      {entry.materials.map((material) => {
                         const Icon = MATERIAL_ICONS[material];
                         return (
                           <li key={material} className={styles.chip}>
                             {Icon && <Icon className={styles.chipIcon} />}
-                            {translateMaterial(material, locale)}
+                            {selectorLabel(material, locale)}
                           </li>
                         );
                       })}
                     </ul>
-                    <p className={styles.basis}>
-                      {t.basis([...new Set(entry.materials.map((m) => m.evidence))].join("; "))}
-                    </p>
+                    {entry.materials.includes("Alumínio") && <p className={styles.basis}>{t.cansNote}</p>}
                     <a className={styles.catalogLink} href={`#${entry.productId}`}>
                       {t.viewInCatalog}
                       <span aria-hidden="true"> ↓</span>
@@ -197,27 +178,6 @@ export default function MaterialSelector({ locale }: { locale: Locale }) {
                 );
               })}
             </ul>
-
-            {result.unmatched.length > 0 && (
-              <div className={styles.unmatched}>
-                <p className={styles.resultLabel}>{t.unmatchedTitle}</p>
-                <ul className={styles.chips}>
-                  {result.unmatched.map((material) => {
-                    const Icon = MATERIAL_ICONS[material];
-                    return (
-                      <li key={material} className={styles.chip}>
-                        {Icon && <Icon className={styles.chipIcon} />}
-                        {translateMaterial(material, locale)}
-                      </li>
-                    );
-                  })}
-                </ul>
-                <p className={styles.basis}>{t.unmatchedBody}</p>
-                <a className={`${shared.btn} ${shared.btnOutlineOnLight} ${styles.talk}`} href={localizeHref(CONTACT_ANCHORS.saoJose, locale)}>
-                  {t.talk}
-                </a>
-              </div>
-            )}
 
             <p className={styles.disclaimer}>{t.disclaimer}</p>
           </section>

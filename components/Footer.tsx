@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BrandMark from "./shared/BrandMark";
-import { InstagramIcon } from "./icons";
+import { FacebookIcon, InstagramIcon, LinkedInIcon, YouTubeIcon } from "./icons";
+import { SOCIAL_GROUPS } from "../lib/social-links";
 import { BRANDS } from "../lib/brands";
 import type { Locale } from "../lib/i18n/locale";
 import { localizeHref } from "../lib/i18n/routes";
@@ -10,11 +11,11 @@ import { dict } from "../lib/i18n/dictionary";
  *  quatro empresas/unidades abaixo têm CNPJ. Não inventar razão social,
  *  endereço ou telefone além do que foi fornecido. Nomes de empresa e
  *  localização (cidade/UF) são nomes próprios — não traduzidos. */
-const INSTAGRAM_URL = "https://www.instagram.com/almeidaambientall/";
+const SOCIAL_ICONS = { Instagram: InstagramIcon, Facebook: FacebookIcon, LinkedIn: LinkedInIcon, YouTube: YouTubeIcon };
 
 const COMPANIES = [
   { name: "Almeida Ambiental", location: "São José / SC", cnpj: "04.910.399/0001-07" },
-  { name: "Almeida Ambiental", location: "Araquari / Joinville", cnpj: "04.910.399/0002-80" },
+  { name: "Almeida Ambiental", location: "Araquari / SC", cnpj: "04.910.399/0002-80" },
   { name: "Almeida Equipamentos", location: "São José / SC", cnpj: "21.263.766/0001-39" },
   { name: "Saturno Ambiental", location: "Blumenau / SC", cnpj: "02.111.538/0001-07" },
 ];
@@ -68,15 +69,33 @@ export default function Footer({ locale }: { locale: Locale }) {
                 </li>
               </ul>
             </nav>
-            <a
-              className="footer-social"
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t.instagramLabel}
-            >
-              <InstagramIcon />
-            </a>
+            <div className="footer-socials">
+              <p className="footer-heading">{t.socialMedia}</p>
+              {SOCIAL_GROUPS.map((group) => (
+                <div key={group.company} className="footer-social-group">
+                  <p className="footer-social-company">{group.company}</p>
+                  <ul className="footer-social-list">
+                    {group.links.map((link) => {
+                      const Icon = SOCIAL_ICONS[link.network];
+                      return (
+                        <li key={link.href}>
+                          <a
+                            className="footer-social"
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={t.socialLabel(link.network, group.company)}
+                            title={`${link.network} — ${group.company}`}
+                          >
+                            <Icon />
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 

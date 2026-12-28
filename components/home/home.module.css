@@ -886,6 +886,10 @@ html:has([data-page="home"]) {
   justify-content: center;
 }
 
+.institutionalVideo {
+  margin-top: var(--space-chapter-internal);
+}
+
 .manifesto {
   margin-top: var(--space-chapter-internal);
   padding-top: var(--space-chapter-internal);

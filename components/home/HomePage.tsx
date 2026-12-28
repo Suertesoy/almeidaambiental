@@ -13,6 +13,8 @@ import IllustrativeBadge from "../shared/IllustrativeBadge";
 import MaterialSurface from "../shared/MaterialSurface";
 import EquipmentChoreographyStage from "../equipamentos/EquipmentChoreographyStage";
 import AmbientVideo from "../shared/AmbientVideo";
+import YouTubeFacade from "../shared/YouTubeFacade";
+import { INSTITUTIONAL_VIDEO, PROCESS_VIDEO } from "../../lib/videos";
 import { BRANDS } from "../../lib/brands";
 import { FLOW_STEPS, FLOW_STEPS_EN } from "../../lib/almeida-ambiental-data";
 import { useEnterOnce } from "../AnimatedMetric";
@@ -234,6 +236,11 @@ export default function HomePage({ locale }: { locale: Locale }) {
                 />
               </Reveal>
 
+              {/* Complemento audiovisual do fluxograma (sob demanda). */}
+              <Reveal>
+                <YouTubeFacade video={PROCESS_VIDEO} locale={locale} />
+              </Reveal>
+
               {/* CTA da empresa: último elemento da seção, amarelo institucional. */}
               <div className={`${styles.ctaRow} ${styles.ctaRowCenter}`}>
                 <Link className={`${styles.btn} ${styles.btnSolidGold}`} href={localizeHref("/almeida-ambiental", locale)}>
@@ -360,6 +367,12 @@ export default function HomePage({ locale }: { locale: Locale }) {
               <p className={styles.metricsNote}>{t.impactNote}</p>
             </Reveal>
           </div>
+
+          {/* Vídeo institucional: entre os números e a história do Grupo, longe
+              do vídeo de processo para não empilhar dois players. */}
+          <Reveal className={styles.institutionalVideo}>
+            <YouTubeFacade video={INSTITUTIONAL_VIDEO} locale={locale} />
+          </Reveal>
 
           <Reveal className={`${styles.duo} ${styles.duoMediaLeft} ${styles.duoMediaNarrow} ${styles.manifesto}`}>
             <div className={`${styles.duoMedia} ${styles.duoMedia4x3}`}>

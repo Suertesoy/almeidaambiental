@@ -54,8 +54,8 @@ export const PRODUCTS: Product[] = [
     name: "Compactador de Fuso",
     manufacturer: "Pöttinger",
     headline: "Mais material por carga. Menos volume ocupando espaço.",
-    copy: "Projetado para grandes volumes, o compactador de fuso utiliza uma rosca de alta força para fragmentar e compactar materiais continuamente. A solução é especialmente interessante quando papelão, plástico ou madeira passam a ocupar espaço demais antes da coleta.",
-    idealFor: ["Papelão", "Plástico", "Madeira"],
+    copy: "Projetado para grandes volumes, o compactador de fuso utiliza uma rosca de alta força para fragmentar e compactar materiais continuamente. A solução é especialmente interessante quando papelão ou madeira passam a ocupar espaço demais antes da coleta.",
+    idealFor: ["Papelão", "Madeira"],
     benefits: ["Maior densidade de carga", "Redução de volume", "Aceita materiais volumosos", "Ganho logístico"],
     confirmedSpecs: ["Motorização de 9 a 15 kW", "Relação de compactação de até 5:1"],
     image: img(
@@ -109,7 +109,7 @@ export const PRODUCTS: Product[] = [
     name: "Prensa K70",
     manufacturer: "Austropressen",
     headline: "Duas câmaras em corpo galvanizado com cabeçote superior móvel.",
-    copy: "A K70 é uma prensa vertical de duas câmaras com estrutura robusta em aço galvanizado, portas nervuradas com travamento por alavancas e cabeçote superior azul móvel sobre trilhos. Diferencia-se da APV 90 pela construção galvanizada e pelo conjunto superior exposto, voltada a rotinas contínuas de enfardamento de papel, papelão e plásticos.",
+    copy: "A K70 é uma prensa vertical de duas câmaras, com estrutura robusta, portas nervuradas com travamento por alavanca e cabeçote superior móvel sobre trilhos. Em comparação à APV 90, apresenta um design mais compacto, sendo ideal para espaços reduzidos e operações com menores volumes de papel, papelão e plásticos.",
     idealFor: ["Papel", "Papelão", "Plásticos"],
     benefits: ["Operação prática", "Formato vertical compacto", "Baixo requisito de espaço"],
     confirmedSpecs: [
@@ -130,7 +130,7 @@ export const PRODUCTS: Product[] = [
     manufacturer: "Pöttinger",
     headline: "Compactação para resíduos que exigem contenção e força.",
     copy: "O compactador hidráulico combina armazenamento e compactação em uma estrutura integrada. É especialmente adequado a operações que precisam reduzir volume, manter o ambiente organizado e lidar com resíduos que podem exigir maior contenção.",
-    idealFor: ["Resíduos industriais", "Materiais com maior geração de líquidos"],
+    idealFor: ["Resíduos orgânicos"],
     benefits: ["Armazenamento e compactação integrados", "Estrutura fechada", "Contenção adequada ao material"],
     image: img(
       "almeida-equipamentos",
@@ -159,7 +159,7 @@ export const PRODUCTS: Product[] = [
     name: "Crocodile",
     manufacturer: "Heger",
     headline: "Menos líquido. Menos peso. Mais eficiência no processamento.",
-    copy: "O Crocodile atua na separação de líquidos de diferentes materiais, facilitando etapas posteriores de reciclagem, transporte, armazenamento ou destinação.",
+    copy: "O Crocodile realiza a separação de líquidos de suas embalagens, permitindo o esvaziamento de produtos vencidos ou fora de especificação. O processo facilita a recuperação e a destinação adequada dos materiais, tornando o descarte mais eficiente e sustentável.",
     idealFor: ["Copos plásticos", "Embalagens Tetra Pak", "Garrafas PET", "Lodos específicos"],
     benefits: ["Redução de peso para transporte", "Preparação para reciclagem", "Processo compacto e robusto"],
     image: img(
@@ -199,8 +199,8 @@ export const PRODUCTS_EN: Product[] = [
     name: "Screw Compactor",
     manufacturer: "Pöttinger",
     headline: "More material per load. Less volume taking up space.",
-    copy: "Designed for large volumes, the screw compactor uses a high-force screw to continuously shred and compact material. It's especially useful when cardboard, plastic or wood start taking up too much space before collection.",
-    idealFor: ["Cardboard", "Plastic", "Wood"],
+    copy: "Designed for large volumes, the screw compactor uses a high-force screw to continuously shred and compact material. It's especially useful when cardboard or wood start taking up too much space before collection.",
+    idealFor: ["Cardboard", "Wood"],
     benefits: ["Higher load density", "Volume reduction", "Handles large materials", "Logistics gain"],
     confirmedSpecs: ["9 to 15 kW motor", "Compaction ratio up to 5:1"],
     image: img(
@@ -254,7 +254,7 @@ export const PRODUCTS_EN: Product[] = [
     name: "K70 Baler",
     manufacturer: "Austropressen",
     headline: "Dual chambers in a galvanized body with a movable upper press head.",
-    copy: "The K70 is a dual-chamber vertical baler built with a galvanized steel body, ribbed front doors with mechanical lever locks and a movable blue upper press head on rails. It stands apart from the APV 90 through its galvanized construction and exposed upper drive assembly for continuous paper, cardboard and plastic baling.",
+    copy: "The K70 is a dual-chamber vertical baler with a sturdy structure, ribbed doors with lever locking and a movable upper press head on rails. Compared with the APV 90, it has a more compact design, making it ideal for tight spaces and operations handling smaller volumes of paper, cardboard and plastics.",
     idealFor: ["Paper", "Cardboard", "Plastics"],
     benefits: ["Practical operation", "Compact vertical format", "Low space requirement"],
     confirmedSpecs: [
@@ -275,7 +275,7 @@ export const PRODUCTS_EN: Product[] = [
     manufacturer: "Pöttinger",
     headline: "Compaction for waste that requires containment and force.",
     copy: "The hydraulic compactor combines storage and compaction in a single enclosed unit. It suits operations that need to cut volume, keep the site tidy and safely contain waste that calls for it.",
-    idealFor: ["Industrial waste", "Materials with high liquid content"],
+    idealFor: ["Organic waste"],
     benefits: ["Integrated storage and compaction", "Enclosed structure", "Containment suited to the material"],
     image: img(
       "almeida-equipamentos",
@@ -304,7 +304,7 @@ export const PRODUCTS_EN: Product[] = [
     name: "Crocodile",
     manufacturer: "Heger",
     headline: "Less liquid. Less weight. More efficient processing.",
-    copy: "The Crocodile separates liquids from different materials, making later stages of recycling, transport, storage or disposal easier.",
+    copy: "The Crocodile separates liquids from their packaging, making it possible to empty expired or off-spec products. The process makes it easier to recover materials and send them to the right destination, for more efficient and sustainable disposal.",
     idealFor: ["Plastic cups", "Tetra Pak packaging", "PET bottles", "Specific sludges"],
     benefits: ["Reduced weight for transport", "Prepares material for recycling", "Compact, robust process"],
     image: img(
@@ -329,32 +329,6 @@ export const PRODUCTS_EN: Product[] = [
       "Industrial roll-on/roll-off container isolated on a neutral background, illustrative product visualization"
     ),
   },
-];
-
-export type MaterialAssociation = {
-  material: string;
-  products: string[]; // ids de PRODUCTS
-};
-
-/** Associações só onde o material do próprio produto (idealFor) já
- *  sustenta a ligação — nunca prometendo que todo equipamento processa
- *  todo material (Seção 46 da tarefa). */
-export const MATERIAL_ASSOCIATIONS: MaterialAssociation[] = [
-  { material: "Papelão", products: ["compactador-fuso", "apv-90", "apv-100", "k70"] },
-  { material: "Plástico", products: ["compactador-fuso", "apv-90", "apv-100", "k70", "crocodile"] },
-  { material: "Madeira", products: ["compactador-fuso"] },
-  { material: "Resíduos úmidos", products: ["compactador-hidraulico", "crocodile"] },
-  { material: "Documentos sigilosos", products: ["compactador-hidraulico"] },
-  { material: "Grandes volumes contínuos", products: ["prensas-horizontais", "conteineres-almeida"] },
-];
-
-export const MATERIAL_ASSOCIATIONS_EN: MaterialAssociation[] = [
-  { material: "Cardboard", products: ["compactador-fuso", "apv-90", "apv-100", "k70"] },
-  { material: "Plastic", products: ["compactador-fuso", "apv-90", "apv-100", "k70", "crocodile"] },
-  { material: "Wood", products: ["compactador-fuso"] },
-  { material: "Wet waste", products: ["compactador-hidraulico", "crocodile"] },
-  { material: "Confidential documents", products: ["compactador-hidraulico"] },
-  { material: "Large continuous volumes", products: ["prensas-horizontais", "conteineres-almeida"] },
 ];
 
 export const HERO_IMAGE = img(

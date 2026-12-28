@@ -35,7 +35,7 @@ const COPY = {
     positioningBody:
       "A experiência construída ao longo de quatro décadas permite à Almeida Ambiental unir estrutura logística, classificação, tecnologia e destinação adequada em uma mesma operação. Cada material exige uma solução diferente. O trabalho começa entendendo essa diferença.",
     pillarCounter: (index: number) => String(index + 1).padStart(2, "0"),
-    materialsHeadline: "Diferentes materiais. Diferentes caminhos.",
+    materialsHeadline: "Materiais que fazem parte da operação.",
     materialsBody:
       "A operação evoluiu muito além do papel e papelão que marcaram o início da Almeida. Hoje, a estrutura atende diferentes categorias de resíduos e direciona cada uma conforme suas características.",
     processHeadline: "Do diagnóstico à destinação, uma só operação.",
@@ -61,7 +61,7 @@ const COPY = {
     positioningBody:
       "Four decades of experience let Almeida Ambiental bring logistics infrastructure, classification, technology and proper disposal together in a single operation. Every material calls for a different solution. The work starts by understanding that difference.",
     pillarCounter: (index: number) => String(index + 1).padStart(2, "0"),
-    materialsHeadline: "Different materials. Different paths.",
+    materialsHeadline: "Materials handled in the operation.",
     materialsBody:
       "The operation has grown well beyond the paper and cardboard that marked Almeida's beginnings. Today it handles different categories of waste and routes each one according to its characteristics.",
     processHeadline: "From assessment to disposal, in a single operation.",

@@ -25,9 +25,9 @@ const COPY = {
     specNote:
       "Especificações confirmadas em material oficial do fabricante. Dimensionamento e configuração final dependem do material, do volume e do espaço da sua operação.",
     talk: "Falar sobre este equipamento",
-    // Provisório: aplicado às seis máquinas até a confirmação comercial com a equipe.
+    // Confirmado pela cliente: locação não é modalidade independente (está na consignação).
     modalitiesLabel: "Modalidades",
-    modalities: ["Compra", "Locação", "Consignação"],
+    modalities: ["Compra", "Consignação"],
   },
   en: {
     navLabel: "Browse the catalog equipment",
@@ -40,9 +40,8 @@ const COPY = {
     specNote:
       "Specifications confirmed by the manufacturer. Final sizing and configuration depend on your material, volume and available space.",
     talk: "Ask about this equipment",
-    // Provisional: applied to all six machines until the sales team confirms.
     modalitiesLabel: "Available as",
-    modalities: ["Purchase", "Rental", "Consignment"],
+    modalities: ["Purchase", "Consignment"],
   },
 } as const;
 
@@ -51,10 +50,6 @@ type IconFn = (props: FunctionalIconProps) => ReactElement;
 /** Aplicações que não são um material do Atlas reaproveitam o ícone existente
  *  de significado equivalente (sem desenhar ícone novo). */
 const APPLICATION_ICON_FALLBACK: Record<string, IconFn | undefined> = {
-  "Resíduos industriais": BENEFIT_ICONS["Estrutura fechada"],
-  "Industrial waste": BENEFIT_ICONS["Estrutura fechada"],
-  "Materiais com maior geração de líquidos": MATERIAL_ICONS["Resíduos úmidos"],
-  "Materials with high liquid content": MATERIAL_ICONS["Resíduos úmidos"],
   "Coleta roll-on/roll-off": BENEFIT_ICONS["Estrutura fechada"],
   "Roll-on/roll-off collection": BENEFIT_ICONS["Estrutura fechada"],
   "Fardos de alta densidade": BENEFIT_ICONS["Fardos de alta densidade"],

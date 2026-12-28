@@ -41,8 +41,16 @@
   line-height: 1.5;
 }
 
-.grid {
-  /* herda grid de MaterialCards; só garante que botões ocupem a célula */
+/* 10 materiais comerciais: 2×5 no mobile e 5×2 a partir do tablet, sem card
+   órfão (a grade herdada de MaterialCards foi desenhada para 12). */
+.root .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .root .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 .cell {
@@ -281,17 +289,6 @@
 .catalogLink:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 2px;
-}
-
-.unmatched {
-  margin-top: 22px;
-  padding: 18px;
-  border: 1px dashed rgba(21, 21, 15, 0.3);
-  border-radius: 4px;
-}
-
-.talk {
-  margin-top: 14px;
 }
 
 .disclaimer {

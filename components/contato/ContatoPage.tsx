@@ -11,7 +11,7 @@ import type { Locale } from "../../lib/i18n/locale";
 
 const DIRECTORY = [
   { id: "sao-jose", title: "São José" },
-  { id: "araquari-joinville", title: "Araquari / Joinville" },
+  { id: "araquari", title: "Araquari" },
   { id: "blumenau", title: "Blumenau" },
 ];
 
@@ -96,7 +96,7 @@ function channelCopy(channel: Channel, locale: Locale) {
  * inteira responde a uma única sequência (Qual unidade? → Onde fica? →
  * Como chego lá? → Como falo com ela?), não mais um mosaico de mini
  * landing pages por empresa. Hero escuro → diretório compacto → São José /
- * Araquari-Joinville / Blumenau sobre a MESMA superfície clara contínua
+ * Araquari / Blumenau sobre a MESMA superfície clara contínua
  * (--color-stone-warm, sem alternância cream/verde por unidade) → CTA
  * terminal escuro. Cada unidade segue a mesma gramática (identidade → CNPJ
  * recuado → localização com Google Maps real → ações Maps/Waze → canais de
@@ -156,6 +156,8 @@ export default function ContatoPage({ locale }: { locale: Locale }) {
 
           return (
             <section key={region.id} id={region.id} tabIndex={-1} className={`${shared.chapterMiddle} ${shared.toneStone} ${styles.unitBlock}`}>
+              {/* Links antigos para a unidade continuam caindo aqui. */}
+              {region.id === "araquari" && <span id="araquari-joinville" />}
               <div className={shared.container}>
                 <Reveal>
                   <div className={`${styles.unitGrid} ${!hasLocation ? styles.unitGridNoLocation : ""}`}>

@@ -120,6 +120,12 @@ export function SaturnoFlow({
 
         {/* Ligação contínua principal entre 02 Triagem e 03 Enfardamento */}
         <span className={`${styles.conn} ${styles.conn2}`} aria-hidden="true" />
+        {/* Desktop: a derivação sai do MEIO deste conector e volta a ele antes
+            de 03 — nunca dos cartões. */}
+        <span className={styles.branchDrop} aria-hidden="true">
+          <span className={styles.dropIn} />
+          <span className={styles.dropOut} />
+        </span>
 
         {/* 02.1 Ramificação tracejada opcional entre Triagem e Enfardamento */}
         <div className={styles.optionalBranch}>

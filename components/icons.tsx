@@ -343,7 +343,7 @@ function MaterialTexteisIcon({ className }: FunctionalIconProps) {
 
 /** Uma chave por material — mesmo texto exato usado em lib/materials.ts
  *  (Almeida Ambiental/Saturno) e lib/equipamentos-data.ts
- *  (MATERIAL_ASSOCIATIONS). Ausência de chave é esperada para materiais
+ *  (idealFor). Ausência de chave é esperada para materiais
  *  ainda não mapeados; o consumidor decide o que fazer (ver MaterialAtlas).
  *  As chaves abaixo depois de Grandes volumes contínuos são variantes de
  *  texto usadas só em "Ideal para" da Almeida Equipamentos (Checkpoint C,
@@ -363,6 +363,7 @@ export const MATERIAL_ICONS: Record<string, (props: FunctionalIconProps) => Reac
   "Alumínio": MaterialAluminioIcon,
   "Ferro": MaterialFerroIcon,
   "Resíduo orgânico": MaterialResiduoOrganicoIcon,
+  "Resíduos orgânicos": MaterialResiduoOrganicoIcon,
   "Papel": MaterialPapelBrancoIcon,
   "Plásticos": MaterialPlasticoIcon,
   "Copos plásticos": MaterialPlasticoIcon,
@@ -374,7 +375,7 @@ export const MATERIAL_ICONS: Record<string, (props: FunctionalIconProps) => Reac
   "Resíduos úmidos": MaterialResiduoUmidoIcon,
   "Grandes volumes contínuos": MaterialVolumeContinuoIcon,
 
-  /* ---- Variantes em inglês (lib/equipamentos-data.ts, PRODUCTS_EN / MATERIAL_ASSOCIATIONS_EN) ---- */
+  /* ---- Variantes em inglês (lib/equipamentos-data.ts, PRODUCTS_EN) ---- */
   "Cardboard": MaterialPapelaoIcon,
   "White paper": MaterialPapelBrancoIcon,
   "Paper": MaterialPapelBrancoIcon,
@@ -536,6 +537,34 @@ export const BENEFIT_ICONS: Record<string, (props: FunctionalIconProps) => React
   "Continuous processing": BenefitLoopIcon,
   "Prepares material for recycling": BenefitLoopIcon,
 };
+
+export function FacebookIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M15.5 8H14c-1.1 0-1.8.8-1.8 2v11M9.5 13h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function LinkedInIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M8 10.5V17M12 17v-6.5M12 13.3c0-1.6 1-2.8 2.4-2.8S16.5 11.6 16.5 13.3V17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="8" cy="7.4" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function YouTubeIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="2.5" y="5.5" width="19" height="13" rx="3.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" />
+    </svg>
+  );
+}
 
 export function InstagramIcon() {
   return (

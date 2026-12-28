@@ -46,7 +46,7 @@ const COPY = {
     crossCta: "Conheça a Almeida Ambiental",
     finalHeadline: "Diga o material, o volume e o espaço. Ajudamos a encontrar o equipamento certo.",
     finalBody:
-      "A equipe da Almeida Equipamentos avalia o seu cenário e orienta a solução, seja por compra, locação ou consignação.",
+      "A equipe da Almeida Equipamentos avalia o seu cenário e orienta a solução, seja por compra ou consignação.",
     finalCta: "Falar com a Almeida Equipamentos",
   },
   en: {
@@ -68,7 +68,7 @@ const COPY = {
     crossCta: "See Almeida Ambiental",
     finalHeadline: "Tell us your material, volume and space. We'll help find the right equipment.",
     finalBody:
-      "The Almeida Equipamentos team looks at your situation and recommends a solution, whether by purchase, rental or consignment.",
+      "The Almeida Equipamentos team looks at your situation and recommends a solution, whether by purchase or consignment.",
     finalCta: "Talk to Almeida Equipamentos",
   },
 } as const;

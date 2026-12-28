@@ -10,19 +10,19 @@
  *
  * Estrutura por região/operação (não mais por empresa) — São José reúne
  * Almeida Ambiental (matriz) e Almeida Equipamentos (mesma estrutura, sem
- * canal próprio); Araquari/Joinville e Blumenau são blocos independentes.
+ * canal próprio); Araquari e Blumenau são blocos independentes.
  *
  * Reconstrução de arquitetura visual (2026-08-20): os mapas passaram de
  * ilustrações editoriais estáticas (Magnific/MCP) para o Google Maps real,
  * incorporado via iframe sem chave/API (`output=embed` — mesmo mecanismo
  * gratuito por trás do "Incorporar um mapa" do Google Maps, sem Maps Embed
- * API, sem billing). O endereço de Araquari, antes não publicado por falta
- * de validação independente, foi confirmado batendo nome, CNPJ e endereço
- * contra o cadastro público da Receita Federal (CNPJ 04.910.399/0002-80,
- * situação ATIVA, fantasia "ALMEIDA AMBIENTAL", logradouro "RUA ANTONIO
- * AMORIM", número 890, bairro "PORTO GRANDE", município ARAQUARI/SC, CEP
- * 89245-000 — consulta via receitaws.com.br em 2026-08-20) — mesmo
- * endereço apontado pela tarefa, agora com fonte oficial independente.
+ * API, sem billing).
+ *
+ * Revisão de 2026-12 (informada pela cliente): a matriz passa a ser publicada
+ * na Rua Francisco Severino de Souza, 641, e a unidade de Araquari opera na
+ * nova sede (Rua João Elias Claudino, 444, Corveta), identificada só como
+ * Araquari, com telefone próprio. O WhatsApp administrativo anterior segue
+ * como canal distinto (não há confirmação de substituição). CNPJs inalterados.
  */
 
 import type { Locale } from "./i18n/locale";
@@ -35,7 +35,7 @@ export type Channel = {
 };
 
 export type RegionContact = {
-  id: "sao-jose" | "araquari-joinville" | "blumenau";
+  id: "sao-jose" | "araquari" | "blumenau";
   eyebrow: string;
   headline: string;
   description: string;
@@ -60,6 +60,8 @@ export type RegionContact = {
 
 const mapsQuery = (query: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 const wazeQuery = (query: string) => `https://waze.com/ul?q=${encodeURIComponent(query)}&navigate=yes`;
+/** Waze por coordenadas: exato mesmo quando a busca textual não acha a rua. */
+const wazePin = (lat: number, lon: number) => `https://waze.com/ul?ll=${lat}%2C${lon}&navigate=yes`;
 /** Embed keyless do Google Maps (sem Maps Embed API, sem chave, sem billing). */
 const mapsEmbed = (query: string) => `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
 
@@ -71,14 +73,13 @@ export const REGIONS: RegionContact[] = [
     description: "Atendimento da matriz e suporte às operações do Grupo Almeida em São José.",
     cnpjLabel: "CNPJ Almeida Ambiental",
     cnpj: "04.910.399/0001-07",
-    addressLines: [
-      "Esquina com Rua Francisco Severino de Souza",
-      "Rua Governador José Boabaid — Distrito Industrial",
-      "São José, SC — CEP 88104-760",
-    ],
-    mapHref: mapsQuery("Almeida Ambiental, Rua Governador José Boabaid, Distrito Industrial, São José, SC, 88104-760"),
-    wazeHref: wazeQuery("Rua Governador José Boabaid, Distrito Industrial, São José, SC, 88104-760"),
-    mapEmbedSrc: mapsEmbed("Almeida Ambiental, Rua Governador José Boabaid, Distrito Industrial, São José, SC, 88104-760"),
+    addressLines: ["Rua Francisco Severino de Souza, 641 — Distrito Industrial", "São José, SC — CEP 88104-760"],
+    // Com o nome da empresa na query o Maps abre a ficha oficial. Só o
+    // endereço cai em "R. Carmelino Giacomelli", nome que o Google dá à via.
+    // Coordenadas do Waze = pino dessa mesma ficha (conferido em 2026-12-28).
+    mapHref: mapsQuery("Almeida Ambiental, Rua Francisco Severino de Souza, 641, Distrito Industrial, São José, SC, 88104-760"),
+    wazeHref: wazePin(-27.6238691, -48.6443114),
+    mapEmbedSrc: mapsEmbed("Almeida Ambiental, Rua Francisco Severino de Souza, 641, Distrito Industrial, São José, SC, 88104-760"),
     mapEmbedTitle: "Mapa — Almeida Ambiental, São José, SC",
     channels: [
       { label: "Atendimento", display: "(48) 3259-4444", href: "https://wa.me/554832594444", action: "whatsapp" },
@@ -88,27 +89,24 @@ export const REGIONS: RegionContact[] = [
     note: "Para Almeida Equipamentos, utilize os canais da matriz em São José.",
   },
   {
-    id: "araquari-joinville",
-    eyebrow: "Araquari / Joinville",
+    id: "araquari",
+    eyebrow: "Araquari",
     headline: "Almeida Ambiental",
-    description: "Atendimento da unidade de Araquari / Joinville.",
+    description: "Atendimento da unidade de Araquari.",
     cnpjLabel: "CNPJ Almeida Ambiental",
     cnpj: "04.910.399/0002-80",
-    addressLines: ["Rua Antonio Amorim, 890 — Porto Grande", "Araquari, SC — CEP 89245-000"],
-    // Sem "Almeida Ambiental" na query (diferente de São José/Blumenau): o
-    // nome fantasia aqui casa com mais de um resultado no geocoder do Maps
-    // (inclusive uma filial perto de Joinville), o que abria o embed numa
-    // vista regional ambígua em vez do endereço exato. O endereço sozinho —
-    // já validado contra o cadastro da Receita Federal — resolve preciso.
-    mapHref: mapsQuery("Rua Antonio Amorim, 890, Porto Grande, Araquari, SC, 89245-000"),
-    wazeHref: wazeQuery("Rua Antonio Amorim, 890, Porto Grande, Araquari, SC, 89245-000"),
-    mapEmbedSrc: mapsEmbed("Rua Antonio Amorim, 890, Porto Grande, Araquari, SC, 89245-000"),
+    addressLines: ["Rua João Elias Claudino, 444 — Corveta", "Araquari, SC — CEP 89245-000"],
+    // "Almeida Ambiental Araquari" é o nome da ficha oficial no Maps; só o
+    // endereço abre uma vista regional com vários pinos.
+    mapHref: mapsQuery("Almeida Ambiental Araquari, Rua João Elias Claudino, 444, Corveta, Araquari, SC, 89245-000"),
+    wazeHref: wazePin(-26.4295081, -48.8103861),
+    mapEmbedSrc: mapsEmbed("Almeida Ambiental Araquari, Rua João Elias Claudino, 444, Corveta, Araquari, SC, 89245-000"),
     mapEmbedTitle: "Mapa — Almeida Ambiental, Araquari, SC",
     channels: [
+      { label: "Telefone", display: "(47) 3436-2566", href: "tel:+554734362566", action: "call" },
       { label: "Administrativo", display: "(47) 99949-6299", href: "https://wa.me/5547999496299", action: "whatsapp" },
     ],
-    whatsappMessage:
-      "Olá! Vim pelo site do Grupo Almeida e gostaria de falar com a Almeida Ambiental em Araquari / Joinville.",
+    whatsappMessage: "Olá! Vim pelo site do Grupo Almeida e gostaria de falar com a Almeida Ambiental em Araquari.",
   },
   {
     id: "blumenau",
@@ -157,7 +155,7 @@ export const equipmentWhatsAppHref = (equipmentName: string, locale: Locale = "p
  *  de renderizar, então o mesmo valor serve os dois idiomas. */
 export const CONTACT_ANCHORS = {
   saoJose: "/contato#sao-jose",
-  araquariJoinville: "/contato#araquari-joinville",
+  araquari: "/contato#araquari",
   blumenau: "/contato#blumenau",
 };
 
@@ -177,11 +175,7 @@ export const REGIONS_EN: RegionContact[] = [
     description: "Headquarters service and support for Grupo Almeida's operations in São José.",
     cnpjLabel: "CNPJ Almeida Ambiental",
     cnpj: "04.910.399/0001-07",
-    addressLines: [
-      "Corner of Rua Francisco Severino de Souza",
-      "Rua Governador José Boabaid — Distrito Industrial",
-      "São José, SC — CEP 88104-760",
-    ],
+    addressLines: ["Rua Francisco Severino de Souza, 641 — Distrito Industrial", "São José, SC — CEP 88104-760"],
     mapHref: REGIONS[0].mapHref,
     wazeHref: REGIONS[0].wazeHref,
     mapEmbedSrc: REGIONS[0].mapEmbedSrc,
@@ -195,22 +189,23 @@ export const REGIONS_EN: RegionContact[] = [
     note: "For Almeida Equipamentos, please use the headquarters channels in São José.",
   },
   {
-    id: "araquari-joinville",
-    eyebrow: "Araquari / Joinville",
+    id: "araquari",
+    eyebrow: "Araquari",
     headline: "Almeida Ambiental",
-    description: "Customer service for the Araquari / Joinville unit.",
+    description: "Customer service for the Araquari unit.",
     cnpjLabel: "CNPJ Almeida Ambiental",
     cnpj: "04.910.399/0002-80",
-    addressLines: ["Rua Antonio Amorim, 890 — Porto Grande", "Araquari, SC — CEP 89245-000"],
+    addressLines: ["Rua João Elias Claudino, 444 — Corveta", "Araquari, SC — CEP 89245-000"],
     mapHref: REGIONS[1].mapHref,
     wazeHref: REGIONS[1].wazeHref,
     mapEmbedSrc: REGIONS[1].mapEmbedSrc,
     mapEmbedTitle: "Map — Almeida Ambiental, Araquari, SC",
     channels: [
+      { label: "Phone", display: "(47) 3436-2566", href: "tel:+554734362566", action: "call" },
       { label: "Administration", display: "(47) 99949-6299", href: "https://wa.me/5547999496299", action: "whatsapp" },
     ],
     whatsappMessage:
-      "Hello! I found you through the Grupo Almeida website and I'd like to speak with Almeida Ambiental in Araquari / Joinville.",
+      "Hello! I found you through the Grupo Almeida website and I'd like to speak with Almeida Ambiental in Araquari.",
   },
   {
     id: "blumenau",

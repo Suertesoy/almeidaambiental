@@ -1,79 +1,81 @@
-import type { CoreMaterial } from "./materials";
+import { translateMaterial, type CoreMaterial } from "./materials";
 
 /**
- * Correspondência material → equipamento usada pelo seletor de /almeida-equipamentos.
+ * Matriz comercial material → equipamento do seletor de /almeida-equipamentos.
  *
- * REGRA: só entra aqui uma relação que tenha suporte EXPLÍCITO em
- * `idealFor` (lib/equipamentos-data.ts), e a evidência citada abaixo é
- * exatamente o item documentado. Nada é inferido pelo nome da máquina nem
- * por "tipo parecido de material".
+ * FONTE DE VERDADE: tabela de materiais e tecnologias comercializadas enviada
+ * pela cliente (revisão de 2026-12). Nada é inferido pelo nome da máquina nem
+ * por "tipo parecido de material"; qualquer mudança aqui precisa vir dela.
  *
- * Lacunas conhecidas (não recomendar sem validação técnica):
- *  - APV 90/100 documenta "Papel" (genérico) e "Têxteis". Os tipos
- *    específicos "Papel branco", "Jornal" e "Gráfica colorida" NÃO estão
- *    documentados para a APV → sem correspondência até confirmação.
- *  - Nenhum equipamento documenta: Sacos de cimento, Documentos sigilosos,
- *    Alumínio, Ferro, Resíduo orgânico.
- *  - Compactador Hidráulico documenta "Resíduos industriais" e "Materiais
- *    com maior geração de líquidos" — categorias, não materiais do Atlas.
- *  - Contêineres Almeida, Prensas Horizontais: aplicações descrevem operação
- *    (roll-on/roll-off, grandes volumes), não materiais.
+ * Esta lista é SÓ do seletor comercial. A lista institucional de materiais
+ * trabalhados pelas operações ambientais continua em CORE_MATERIALS
+ * (lib/materials.ts). Ferro e Documentos sigilosos ficam fora daqui porque não
+ * há tecnologia comercializada para eles (a trituração de documentos é um
+ * serviço ambiental, não um equipamento à venda).
+ *
+ * "Trituradores" consta na tabela para Madeira, mas ainda não existe no
+ * catálogo validado: não entra até haver o produto.
  */
-export type MaterialMatch = {
-  productId: string;
-  /** Item de `idealFor` que sustenta a relação (texto documentado). */
-  evidence: { pt: string; en: string };
+export const SELECTOR_MATERIALS = [
+  "Papelão",
+  "Papel branco",
+  "Gráfica colorida",
+  "Sacos de cimento",
+  "Jornal",
+  "Plástico",
+  "Tetra Pak",
+  "Madeira",
+  "Alumínio",
+  "Resíduo orgânico",
+] as const satisfies readonly CoreMaterial[];
+
+export type SelectorMaterial = (typeof SELECTOR_MATERIALS)[number];
+
+const PRENSAS = ["apv-90", "apv-100", "k70", "prensas-horizontais"] as const;
+
+export const MATERIAL_MATRIX: Record<SelectorMaterial, readonly string[]> = {
+  "Papelão": ["compactador-fuso", ...PRENSAS],
+  "Papel branco": PRENSAS,
+  "Gráfica colorida": PRENSAS,
+  "Sacos de cimento": PRENSAS,
+  "Jornal": PRENSAS,
+  "Plástico": [...PRENSAS, "crocodile"],
+  "Tetra Pak": [...PRENSAS, "crocodile"],
+  "Madeira": ["compactador-fuso"],
+  /* Somente LATAS de alumínio (ver selectorLabel). */
+  "Alumínio": ["apv-90", "apv-100", "k70"],
+  "Resíduo orgânico": ["compactador-hidraulico"],
 };
 
-export const MATERIAL_MATCHES: Partial<Record<CoreMaterial, MaterialMatch[]>> = {
-  "Papelão": [
-    { productId: "compactador-fuso", evidence: { pt: "Papelão", en: "Cardboard" } },
-    { productId: "apv-90", evidence: { pt: "Papelão", en: "Cardboard" } },
-    { productId: "apv-100", evidence: { pt: "Papelão", en: "Cardboard" } },
-    { productId: "k70", evidence: { pt: "Papelão", en: "Cardboard" } },
-  ],
-  "Plástico": [
-    { productId: "compactador-fuso", evidence: { pt: "Plástico", en: "Plastic" } },
-    { productId: "apv-90", evidence: { pt: "Plásticos", en: "Plastics" } },
-    { productId: "apv-100", evidence: { pt: "Plásticos", en: "Plastics" } },
-    { productId: "k70", evidence: { pt: "Plásticos", en: "Plastics" } },
-    { productId: "crocodile", evidence: { pt: "Copos plásticos, Garrafas PET", en: "Plastic cups, PET bottles" } },
-  ],
-  "Madeira": [{ productId: "compactador-fuso", evidence: { pt: "Madeira", en: "Wood" } }],
-  "Tetra Pak": [{ productId: "crocodile", evidence: { pt: "Embalagens Tetra Pak", en: "Tetra Pak packaging" } }],
-};
+/** Nome exibido no seletor. Difere do institucional apenas onde a indicação
+ *  comercial é mais restrita que o material: alumínio vale só para latas. */
+export function selectorLabel(material: SelectorMaterial, locale: "pt" | "en"): string {
+  if (material === "Alumínio") return locale === "en" ? "Aluminum cans" : "Latas de alumínio";
+  return translateMaterial(material, locale);
+}
 
 export type ProductMatchResult = {
   productId: string;
-  materials: { material: CoreMaterial; evidence: string }[];
+  materials: SelectorMaterial[];
 };
 
 /** Agrupa as correspondências por equipamento (mais materiais atendidos primeiro). */
-export function matchProducts(selected: CoreMaterial[], locale: "pt" | "en"): {
+export function matchProducts(selected: readonly SelectorMaterial[]): {
   products: ProductMatchResult[];
-  unmatched: CoreMaterial[];
   singleProductCoversAll: boolean;
 } {
   const byProduct = new Map<string, ProductMatchResult>();
-  const unmatched: CoreMaterial[] = [];
 
   for (const material of selected) {
-    const matches = MATERIAL_MATCHES[material];
-    if (!matches || matches.length === 0) {
-      unmatched.push(material);
-      continue;
-    }
-    for (const match of matches) {
-      const entry = byProduct.get(match.productId) ?? { productId: match.productId, materials: [] };
-      entry.materials.push({ material, evidence: match.evidence[locale] });
-      byProduct.set(match.productId, entry);
+    for (const productId of MATERIAL_MATRIX[material]) {
+      const entry = byProduct.get(productId) ?? { productId, materials: [] };
+      entry.materials.push(material);
+      byProduct.set(productId, entry);
     }
   }
 
   const products = [...byProduct.values()].sort((a, b) => b.materials.length - a.materials.length);
-  const matchedCount = selected.length - unmatched.length;
-  const singleProductCoversAll =
-    unmatched.length === 0 && products.length > 0 && products[0].materials.length === matchedCount;
+  const singleProductCoversAll = products.length > 0 && products[0].materials.length === selected.length;
 
-  return { products, unmatched, singleProductCoversAll };
+  return { products, singleProductCoversAll };
 }
