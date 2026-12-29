@@ -150,7 +150,7 @@
   display: none;
 }
 
-/* Ramificação opcional no mobile: sai da trilha contínua em tracejado e retorna antes de 03 */
+/* Ramificação opcional no mobile: uma única ligação tracejada entre a trilha e o cartão */
 .optionalBranch {
   position: relative;
   margin-left: 14px;
@@ -161,27 +161,13 @@
     transform 0.6s var(--ease-out-expo, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.branchLegIn,
-.branchLegOut {
+.branchLeg {
   position: absolute;
+  top: 50%;
   left: -31px; /* sobre a trilha principal (left: 7px) */
   width: 31px;
-  height: 18px;
-  pointer-events: none;
-}
-
-.branchLegIn {
-  top: 14px;
-  border-left: 1.5px dashed var(--gold-dashed);
-  border-bottom: 1.5px dashed var(--gold-dashed);
-  border-bottom-left-radius: 10px;
-}
-
-.branchLegOut {
-  bottom: 14px;
-  border-left: 1.5px dashed var(--gold-dashed);
   border-top: 1.5px dashed var(--gold-dashed);
-  border-top-left-radius: 10px;
+  pointer-events: none;
 }
 
 .optionalCard {
@@ -312,14 +298,13 @@
     width: min(100%, 460px);
   }
 
-  /* No desktop as hastes partem do conector central, não do bloco opcional. */
-  .branchLegIn,
-  .branchLegOut {
+  /* No desktop a ligação parte do conector central, não do bloco opcional. */
+  .branchLeg {
     display: none;
   }
 
-  /* Duas hastes dentro do vão entre 02 e 03: do meio da linha principal
-     (50% da altura da linha 1) até a borda do tratamento opcional. */
+  /* Uma única haste no centro do vão entre 02 e 03: do meio da linha principal
+     (50% da altura da linha 1) até o centro da borda superior do cartão 02.1. */
   .branchDrop {
     display: block;
     position: relative;
@@ -330,28 +315,13 @@
     transition: opacity 0.6s ease 0.16s;
   }
 
-  .dropIn,
-  .dropOut {
+  .branchDrop::before {
+    content: "";
     position: absolute;
     top: 50%;
     bottom: calc(-1 * var(--branch-gap));
+    left: calc(50% - 0.75px);
     border-left: 1.5px dashed var(--gold-dashed);
-  }
-
-  .dropIn { left: 24%; }
-  .dropOut { right: 24%; }
-
-  /* Ponta de seta: o material tratado volta à linha antes do Enfardamento. */
-  .dropOut::after {
-    content: "";
-    position: absolute;
-    top: 3px;
-    left: -4.5px;
-    width: 6px;
-    height: 6px;
-    border-top: 1.5px solid var(--color-gold-aged, #b68a38);
-    border-left: 1.5px solid var(--color-gold-aged, #b68a38);
-    transform: rotate(45deg);
   }
 
   .revealed .branchDrop {

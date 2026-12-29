@@ -120,16 +120,13 @@ export function SaturnoFlow({
 
         {/* Ligação contínua principal entre 02 Triagem e 03 Enfardamento */}
         <span className={`${styles.conn} ${styles.conn2}`} aria-hidden="true" />
-        {/* Desktop: a derivação sai do MEIO deste conector e volta a ele antes
-            de 03 — nunca dos cartões. */}
-        <span className={styles.branchDrop} aria-hidden="true">
-          <span className={styles.dropIn} />
-          <span className={styles.dropOut} />
-        </span>
+        {/* Desktop: uma única linha tracejada desce do ponto médio deste conector
+            até o centro do cartão 02.1 — nunca dos cartões. */}
+        <span className={styles.branchDrop} aria-hidden="true" />
 
         {/* 02.1 Ramificação tracejada opcional entre Triagem e Enfardamento */}
         <div className={styles.optionalBranch}>
-          <span className={styles.branchLegIn} aria-hidden="true" />
+          <span className={styles.branchLeg} aria-hidden="true" />
           <article className={styles.optionalCard}>
             <div className={styles.optionalHeader}>
               <span className={styles.optionalIcon} aria-hidden="true">
@@ -140,7 +137,6 @@ export function SaturnoFlow({
             <h3 className={styles.optionalTitle}>{t.optionalTitle}</h3>
             <p className={styles.optionalCopy}>{trituracao.copy}</p>
           </article>
-          <span className={styles.branchLegOut} aria-hidden="true" />
         </div>
 
         {/* 03 Enfardamento */}

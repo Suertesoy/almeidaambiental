@@ -1,10 +1,12 @@
 /* ==========================================================
    Diagrama de processo da Almeida Ambiental (ProcessFlowDiagram.tsx).
    Diagnóstico → Coleta → Triagem ───────────────────▶ Enfardamento → Destinação
-                             └── [Tratamento opcional] ──┘
+                                          ┊
+                                 [Tratamento opcional]
                                  Trituração ou Descaracterização
-   Mobile: coluna vertical contínua com ramificação tracejada à direita.
-   Desktop (>=960px): linha horizontal contínua com ramificação abaixo.
+   O tratamento opcional liga-se ao fluxo por UMA ÚNICA linha tracejada central.
+   Mobile: coluna vertical contínua com o bloco tracejado à direita.
+   Desktop (>=960px): linha horizontal contínua com o bloco abaixo.
    ========================================================== */
 
 .root {
@@ -108,28 +110,14 @@
   background: rgba(247, 246, 241, 0.03);
 }
 
-.nOpcional::before,
-.nOpcional::after {
+.nOpcional::before {
   content: "";
   position: absolute;
-  left: -26px;
+  top: 50%;
+  left: -27px; /* da trilha principal (14px) até a borda do bloco */
   width: 26px;
-  height: 14px;
-  pointer-events: none;
-}
-
-.nOpcional::before {
-  top: 10px;
-  border-left: 1.5px dashed color-mix(in srgb, var(--flow-gold) 65%, transparent);
-  border-bottom: 1.5px dashed color-mix(in srgb, var(--flow-gold) 65%, transparent);
-  border-bottom-left-radius: 8px;
-}
-
-.nOpcional::after {
-  bottom: 10px;
-  border-left: 1.5px dashed color-mix(in srgb, var(--flow-gold) 65%, transparent);
   border-top: 1.5px dashed color-mix(in srgb, var(--flow-gold) 65%, transparent);
-  border-top-left-radius: 8px;
+  pointer-events: none;
 }
 
 .optionalTag {
@@ -284,8 +272,22 @@
     min-height: 0;
   }
 
+  /* Ocupa a altura da linha 1 para a haste partir exatamente do meio do conector. */
   .lMain {
     margin-inline: 0;
+    align-self: stretch;
+    height: auto;
+  }
+
+  /* Única haste: do ponto médio do conector ao centro do bloco opcional. */
+  .lMain::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    bottom: -18px; /* row-gap da grade */
+    left: calc(50% - 0.75px);
+    border-left: 1.5px dashed color-mix(in srgb, var(--flow-gold) 65%, transparent);
+    pointer-events: none;
   }
 
   .line_v {
@@ -308,24 +310,8 @@
     padding: 9px 14px;
   }
 
-  .nOpcional::before,
-  .nOpcional::after {
-    top: -40px;
-    bottom: auto;
-    width: 1px;
-    height: 39px;
-    border: 0;
-    border-radius: 0;
-    border-left: 1.5px dashed color-mix(in srgb, var(--flow-gold) 65%, transparent);
-  }
-
   .nOpcional::before {
-    left: 18px;
-  }
-
-  .nOpcional::after {
-    left: auto;
-    right: 18px;
+    content: none;
   }
 
   .optionalRow {
@@ -333,6 +319,33 @@
   }
 
   .optionalItem {
+    font-size: 13px;
+  }
+}
+
+/* Desktop estreito: sem compactar, a linha não cabe e "Destinação" é cortada. */
+@media (min-width: 960px) and (max-width: 1119px) {
+  .main {
+    --link-w: 14px;
+    grid-template-columns:
+      auto minmax(var(--link-w), 1fr)
+      auto minmax(var(--link-w), 1fr)
+      auto minmax(172px, 2.2fr)
+      auto minmax(var(--link-w), 1fr)
+      auto;
+  }
+
+  .node:not(.nOpcional) {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .node:not(.nOpcional) .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .name {
     font-size: 13px;
   }
 }

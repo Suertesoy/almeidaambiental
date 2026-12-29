@@ -14,7 +14,8 @@ import {
 
 /**
  * Diagnóstico → Coleta → Triagem ──────────────────▶ Enfardamento → Destinação
- *                           └── Tratamento opcional ──┘
+ *                                          ┊ (uma única linha tracejada)
+ *                                 Tratamento opcional
  *                               Trituração ou Descaracterização
  *
  * Scroll-linked progress (P de 0 a 1) sem re-renders por frame.

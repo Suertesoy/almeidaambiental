@@ -72,10 +72,20 @@ test("título objetivo na seção de materiais (PT e EN)", () => {
   assert.ok(page.includes('materialsHeadline: "Materials handled in the operation."'));
 });
 
-test("Saturno: derivação opcional parte do conector 02→03, não dos cartões", () => {
+test("Saturno: uma única linha tracejada do meio do conector 02→03 até o cartão 02.1", () => {
   const css = read("components/saturno/saturno-flow.module.css");
+  const tsx = read("components/saturno/SaturnoFlow.tsx");
   assert.match(css, /\.branchDrop \{[^}]*grid-column: 4;[^}]*grid-row: 1;/);
-  assert.match(css, /\.dropIn,\s*\.dropOut \{[^}]*top: 50%;/);
-  assert.match(css, /\.branchLegIn,\s*\.branchLegOut \{\s*display: none;/);
-  assert.ok(read("components/saturno/SaturnoFlow.tsx").includes("className={styles.branchDrop}"));
+  assert.match(css, /\.branchDrop::before \{[^}]*top: 50%;[^}]*left: calc\(50% - 0\.75px\);[^}]*dashed/);
+  assert.match(css, /\.branchLeg \{\s*display: none;/);
+  assert.doesNotMatch(css + tsx, /dropIn|dropOut|branchLegIn|branchLegOut/);
+  assert.equal(tsx.split("className={styles.branchDrop}").length, 2);
+  assert.equal(tsx.split("className={styles.branchLeg}").length, 2);
+});
+
+test("Home e Almeida Ambiental: tratamento opcional ligado por uma única linha tracejada central", () => {
+  const css = read("components/almeida-ambiental/process-flow.module.css");
+  assert.match(css, /\.lMain::after \{[^}]*top: 50%;[^}]*left: calc\(50% - 0\.75px\);[^}]*dashed/);
+  assert.match(css, /\.nOpcional::before \{\s*content: none;/);
+  assert.doesNotMatch(css, /\.nOpcional::after/);
 });
