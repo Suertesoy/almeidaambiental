@@ -131,10 +131,11 @@ test("oito modelos 3D na coreografia; o contêiner usa os próprios arquivos e �
   }
   // O primeiro fornece o poster inicial da coreografia: WebP com canal alfa (bit 0x10 do VP8X).
   assert.equal(configs[0].posterUrl, "/models/equipamentos/prensa-horizontal/poster.webp");
-  for (const id of ["prensa-horizontal", "compactador-fuso"]) {
-    const webp = readFileSync(new URL(`../public/models/equipamentos/${id}/poster.webp`, import.meta.url));
-    assert.equal(webp.toString("ascii", 12, 16), "VP8X", id);
-    assert.ok(webp[20] & 0x10, `${id}: poster sem alfa`);
+  // Os oito posters têm transparência real: nenhum fundo retangular enquanto o modelo carrega.
+  for (const { posterUrl } of configs) {
+    const webp = readFileSync(`public${posterUrl}`);
+    assert.equal(webp.toString("ascii", 12, 16), "VP8X", posterUrl);
+    assert.ok(webp[20] & 0x10, `${posterUrl}: poster sem alfa`);
   }
   const conteiner = configs[2];
   assert.equal(conteiner.glbUrl, "/models/equipamentos/conteineres-almeida/modelo.glb");

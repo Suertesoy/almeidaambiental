@@ -109,6 +109,12 @@
   display: block;
 }
 
+/* A regra `img { object-fit: cover }` do catálogo vencia a de cima e cortava a
+   base da máquina no poster. */
+.root .posterImage {
+  object-fit: contain;
+}
+
 /* Na Home, a regra `img { object-fit: cover }` do palco alcançava o poster da
    coreografia e o cortava; sem respiro, ele fica mais próximo da escala do 3D. */
 .rootChoreography.rootHome .posterImage {
