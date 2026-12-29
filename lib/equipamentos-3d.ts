@@ -432,16 +432,18 @@ export function getEquipment3DConfig(productId: string): Equipment3DConfig | nul
 /**
  * Ordem da coreografia compartilhada (Home e Hero de Almeida Equipamentos).
  * Novos equipamentos aprovados entram nesta sequência apenas por configuração.
+ * O primeiro também fornece o poster exibido até o WebGL ficar pronto: precisa
+ * ter fundo transparente.
  */
 export const CHOREOGRAPHY_SEQUENCE: string[] = [
+  "prensas-horizontais",
+  "crocodile",
+  "conteineres-almeida",
   "compactador-fuso",
   "apv-90",
   "apv-100",
   "k70",
   "compactador-hidraulico",
-  "prensas-horizontais",
-  "crocodile",
-  "conteineres-almeida",
 ];
 
 export function getChoreographyConfigs(): Equipment3DConfig[] {

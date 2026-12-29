@@ -114,14 +114,14 @@ test("modalidades: somente Compra e Consignação nos oito equipamentos", () => 
 test("oito modelos 3D na coreografia; o contêiner usa os próprios arquivos e é sob medida", async () => {
   const { CHOREOGRAPHY_SEQUENCE, getChoreographyConfigs } = await import("./equipamentos-3d.ts");
   assert.deepEqual(CHOREOGRAPHY_SEQUENCE, [
+    "prensas-horizontais",
+    "crocodile",
+    "conteineres-almeida",
     "compactador-fuso",
     "apv-90",
     "apv-100",
     "k70",
     "compactador-hidraulico",
-    "prensas-horizontais",
-    "crocodile",
-    "conteineres-almeida",
   ]);
   const configs = getChoreographyConfigs();
   assert.equal(configs.length, 8);
@@ -129,7 +129,14 @@ test("oito modelos 3D na coreografia; o contêiner usa os próprios arquivos e �
   for (const c of configs) {
     for (const url of [c.glbUrl, c.posterUrl, c.contactShadowUrl]) assert.ok(read(`public${url}`).length > 0, url);
   }
-  const conteiner = configs[7];
+  // O primeiro fornece o poster inicial da coreografia: WebP com canal alfa (bit 0x10 do VP8X).
+  assert.equal(configs[0].posterUrl, "/models/equipamentos/prensa-horizontal/poster.webp");
+  for (const id of ["prensa-horizontal", "compactador-fuso"]) {
+    const webp = readFileSync(new URL(`../public/models/equipamentos/${id}/poster.webp`, import.meta.url));
+    assert.equal(webp.toString("ascii", 12, 16), "VP8X", id);
+    assert.ok(webp[20] & 0x10, `${id}: poster sem alfa`);
+  }
+  const conteiner = configs[2];
   assert.equal(conteiner.glbUrl, "/models/equipamentos/conteineres-almeida/modelo.glb");
 
   assert.match(product("conteineres-almeida").copy, /sob medida.*uma das soluções/);

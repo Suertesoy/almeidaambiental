@@ -109,6 +109,13 @@
   display: block;
 }
 
+/* Na Home, a regra `img { object-fit: cover }` do palco alcançava o poster da
+   coreografia e o cortava; sem respiro, ele fica mais próximo da escala do 3D. */
+.rootChoreography.rootHome .posterImage {
+  object-fit: contain;
+  padding: 0;
+}
+
 /* Identificação discreta do modelo quando representa uma variante (ex.: APV 100) */
 .modelBadge {
   position: absolute;
