@@ -867,33 +867,27 @@ html:has([data-page="home"]) {
   justify-content: center;
 }
 
-/* Manifesto: segunda linha do capítulo de fechamento. A composição segue o
-   resto do site (imagem + texto à esquerda), não um bloco centralizado de
-   outra página. */
-.manifesto .headlineSecondary {
-  max-width: none;
-  text-align: center;
-}
-
-/* Título e subtítulo no mesmo eixo central; CTA acompanha o eixo. */
-.manifesto .body {
-  max-width: none;
-  margin-inline: auto;
-  text-align: center;
-}
-
-.manifesto .ctaRow {
-  justify-content: center;
-}
-
 .institutionalVideo {
   margin-top: var(--space-chapter-internal);
 }
 
+/* Manifesto: encerramento institucional logo depois do vídeo, em coluna única
+   centralizada na largura do container (sem mídia). */
 .manifesto {
   margin-top: var(--space-chapter-internal);
   padding-top: var(--space-chapter-internal);
   border-top: 1px solid rgba(247, 246, 241, 0.14);
+  text-align: center;
+}
+
+.manifesto .headlineSecondary {
+  max-width: 30ch;
+  margin-inline: auto;
+}
+
+.manifesto .body {
+  max-width: 52ch;
+  margin-inline: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

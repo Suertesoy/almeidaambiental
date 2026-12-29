@@ -4,7 +4,6 @@ import { useRef } from "react";
 import Link from "next/link";
 import styles from "./home.module.css";
 import Hero from "./Hero";
-import SectionMedia from "../shared/SectionMedia";
 import Reveal from "../shared/Reveal";
 import BrandBoundaryMark, { boundarySurface } from "../shared/BrandBoundaryMark";
 import BrandMark from "../shared/BrandMark";
@@ -42,8 +41,6 @@ const IMG_AMBIENTAL_OPERACAO = "/almeida-ambiental/patio-industrial.webp";
    não como fotografia de operação. */
 const IMG_SATURNO_ATUACAO = "/images/captacao-2026/foto-forca-de-grupo-desktop.webp";
 const IMG_SATURNO_ATUACAO_MOBILE = "/images/captacao-2026/foto-forca-de-grupo-mobile.webp";
-const IMG_MANIFESTO = "/images/captacao-2026/foto-ampla-almeida-dentro-galpao-desktop.webp";
-const IMG_MANIFESTO_MOBILE = "/images/captacao-2026/foto-ampla-almeida-dentro-galpao-mobile.webp";
 
 /**
  * Engenharia da Almeida Equipamentos como PEÇA editorial (Seção 5 da
@@ -102,8 +99,6 @@ const COPY = {
     impactNote:
       "Estimativa acumulada com base nos dados operacionais de janeiro a setembro de 2026, projetada pela média diária até a próxima atualização oficial.",
     impactHeadline: "Cada resíduo processado vira um número que a natureza reconhece.",
-    manifestoAlt:
-      "Imagem ilustrativa de um galpão industrial de reciclagem com fardos de papelão empilhados e uma empilhadeira, representando a operação do Grupo",
     manifestoHeadline: "O que começou com papel e papelão hoje conecta operação, tecnologia e sustentabilidade.",
     manifestoBody: "Há 40 anos transformando o presente, pensando no futuro.",
     manifestoCta: "Entre em contato com o Grupo Almeida",
@@ -140,8 +135,6 @@ const COPY = {
     impactNote:
       "Accumulated estimate based on operating data from January to September 2026, projected using the daily average until the next official update.",
     impactHeadline: "Waste processed. Impact measured.",
-    manifestoAlt:
-      "Illustrative image of an industrial recycling warehouse with stacked cardboard bales and a forklift, representing the Group's operations",
     manifestoHeadline: "What began with paper and cardboard now connects operations, technology and sustainability.",
     manifestoBody: "Four decades of transformation, with the future in mind.",
     manifestoCta: "Get in touch with Grupo Almeida",
@@ -374,27 +367,13 @@ export default function HomePage({ locale }: { locale: Locale }) {
             <YouTubeFacade video={INSTITUTIONAL_VIDEO} locale={locale} />
           </Reveal>
 
-          <Reveal className={`${styles.duo} ${styles.duoMediaLeft} ${styles.duoMediaNarrow} ${styles.manifesto}`}>
-            <div className={`${styles.duoMedia} ${styles.duoMedia4x3}`}>
-              <SectionMedia
-                imageSrc={IMG_MANIFESTO}
-                mobileSrc={IMG_MANIFESTO_MOBILE}
-                alt={
-                  locale === "en"
-                    ? "Wide interior view of Grupo Almeida operational warehouse with sorting and recycling processes"
-                    : "Vista ampla do interior do galpão operacional do Grupo Almeida com processos de triagem e reciclagem"
-                }
-                objectPosition="center 52%"
-              />
-            </div>
-            <div className={styles.duoContent}>
-              <h2 className={styles.headlineSecondary}>{t.manifestoHeadline}</h2>
-              <p className={styles.body}>{t.manifestoBody}</p>
-              <div className={styles.ctaRow}>
-                <Link className={`${styles.btn} ${styles.btnSolidGold}`} href={localizeHref("/contato", locale)}>
-                  {t.manifestoCta}
-                </Link>
-              </div>
+          <Reveal className={styles.manifesto}>
+            <h2 className={styles.headlineSecondary}>{t.manifestoHeadline}</h2>
+            <p className={styles.body}>{t.manifestoBody}</p>
+            <div className={styles.ctaRow}>
+              <Link className={`${styles.btn} ${styles.btnSolidGold}`} href={localizeHref("/contato", locale)}>
+                {t.manifestoCta}
+              </Link>
             </div>
           </Reveal>
         </div>

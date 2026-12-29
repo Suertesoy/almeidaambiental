@@ -388,7 +388,7 @@ export const EQUIPMENT_3D_MODELS: Record<string, Equipment3DConfig> = {
     },
     // +Z = lateral longa; +X = extremidade traseira.
     camera: {
-      azimuthDeg: 36,
+      azimuthDeg: 44,
       elevationDeg: 14,
       fov: 24,
       padding: 1.3,
@@ -396,13 +396,13 @@ export const EQUIPMENT_3D_MODELS: Record<string, Equipment3DConfig> = {
       fitToGeometry: true,
       elevationRangeDeg: { below: 8, above: 14 },
       // Palco estreito: mais de traseira, para o comprimento não achatar o modelo.
-      mobile: { azimuthDeg: 46, fill: 0.94 },
+      mobile: { azimuthDeg: 50, fill: 0.94 },
     },
     // Quase 7 m de comprimento: a 0,56 fica na altura dos vizinhos. A passagem
     // começa mais pela traseira e abre a lateral.
     choreography: {
       scale: 0.56,
-      azimuthDeg: 38,
+      azimuthDeg: 42,
       elevationDeg: 14,
       yawDeg: -4,
       swayDeg: 4,
